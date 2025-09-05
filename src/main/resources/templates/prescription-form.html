@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Prescription Form</title>
+</head>
+<body>
+<h2>Prescription Form</h2>
+
+<form th:action="@{/prescriptions}" th:object="${prescription}" method="post">
+    <label>Date: <input type="date" th:field="*{prescriptionDate}" required/></label><br>
+    <label>Name: <input type="text" th:field="*{patientName}" required/></label><br>
+    <label>Age: <input type="number" th:field="*{patientAge}" min="0" max="120" required/></label><br>
+    <label>Gender:
+        <select th:field="*{patientGender}" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+    </label><br>
+    <label>Diagnosis: <textarea th:field="*{diagnosis}"></textarea></label><br>
+    <label>Medicines: <textarea th:field="*{medicines}"></textarea></label><br>
+    <label>Next Visit Date: <input type="date" th:field="*{nextVisitDate}"/></label><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>
