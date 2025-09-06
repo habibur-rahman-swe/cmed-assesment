@@ -82,7 +82,7 @@ public class PrescriptionController {
     @PostMapping("/update/{id}")
     public String updatePrescription(@PathVariable Long id, @Valid @ModelAttribute Prescription prescription) {
         prescription.setId(id);
-        service.save(prescription);
+        service.update(prescription);
         return "redirect:/prescriptions";
     }
 

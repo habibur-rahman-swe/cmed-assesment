@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>RxNav Classes</title>
+<style>
+table {
+	width: 80%;
+	margin: 20px auto;
+	border-collapse: collapse;
+}
+
+th, td {
+	border: 1px solid #ddd;
+	padding: 8px;
+	text-align: left;
+}
+
+th {
+	background-color: #f4f4f4;
+}
+</style>
+</head>
+<body>
+	<h2 style="text-align: center;">RxNav Classes (Schedule)</h2>
+
+	<table>
+		<thead>
+			<tr>
+				<th>Class ID</th>
+				<th>Class Name</th>
+				<th>Class Type</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="cls : ${rxClasses}">
+				<td th:text="${cls.classId}"></td>
+				<td th:text="${cls.className}"></td>
+				<td th:text="${cls.classType}"></td>
+			</tr>
+		</tbody>
+	</table>
+
+	<div>
+		Logged in as: <span sec:authentication="name"></span> |
+		<form th:action="@{/logout}" method="post" style="display: inline;">
+			<input type="hidden" th:name="${_csrf.parameterName}"
+				th:value="${_csrf.token}" />
+			<button type="submit">Logout</button>
+		</form>
+	</div>
+
+	<a th:href="@{/reports/daywise}">Day-wise Report</a>
+	<a th:href="@{/prescriptions}">Back to List</a>
+
+</body>
+</html>
