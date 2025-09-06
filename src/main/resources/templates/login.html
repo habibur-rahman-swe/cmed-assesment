@@ -1,38 +1,47 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<title>Login</title>
-<script>
-    // 15 min session timeout = 900000 ms
-    const timeout = 900000; 
-    const warningTime = 840000; // 1 min before logout
+    <title>Login</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script>
+        const timeout = 900000; 
+        const warningTime = 840000; 
 
-    setTimeout(() => {
-        alert("Your session will expire in 1 minute. Please save your work.");
-    }, warningTime);
+        setTimeout(() => {
+            alert("Your session will expire in 1 minute. Please save your work.");
+        }, warningTime);
 
-    setTimeout(() => {
-        window.location.href = "/login?timeout";
-    }, timeout);
-</script>
+        setTimeout(() => {
+            window.location.href = "/login?timeout";
+        }, timeout);
+    </script>
 </head>
-<body>
-	<h2>Login</h2>
-	<form th:action="@{/login}" method="post">
-		<label>Username: <input type="text" name="username" /></label><br>
-		<label>Password: <input type="password" name="password" /></label><br>
-		<button type="submit">Login</button>
-	</form>
-	<div th:if="${param.timeout}">
-		<p style="color: red;">Your session has expired. Please log in
-			again.</p>
-	</div>
-	<div th:if="${param.logout}">
-		<p style="color: green;">You have been logged out successfully.</p>
-	</div>
-	<div th:if="${param.error}">
-		<p style="color: red;">Invalid username or password.</p>
-	</div>
-
+<body class="bg-light">
+    <div class="container">
+        <h2 class="text-center mt-5">Login</h2>
+        <form th:action="@{/login}" method="post" class="mt-4">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" name="username" class="form-control" id="username" required />
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" name="password" class="form-control" id="password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+        <div th:if="${param.timeout}" class="alert alert-danger mt-3">
+            Your session has expired. Please log in again.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success mt-3">
+            You have been logged out successfully.
+        </div>
+        <div th:if="${param.error}" class="alert alert-danger mt-3">
+            Invalid username or password.
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>

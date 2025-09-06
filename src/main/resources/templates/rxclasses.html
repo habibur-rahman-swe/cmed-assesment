@@ -1,56 +1,48 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<title>RxNav Classes</title>
-<style>
-table {
-	width: 80%;
-	margin: 20px auto;
-	border-collapse: collapse;
-}
-
-th, td {
-	border: 1px solid #ddd;
-	padding: 8px;
-	text-align: left;
-}
-
-th {
-	background-color: #f4f4f4;
-}
-</style>
+    <title>RxNav Classes</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-	<h2 style="text-align: center;">RxNav Classes (Schedule)</h2>
+    <div class="container">
+        <h2 class="text-center my-4">RxNav Classes (Schedule)</h2>
 
-	<table>
-		<thead>
-			<tr>
-				<th>Class ID</th>
-				<th>Class Name</th>
-				<th>Class Type</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr th:each="cls : ${rxClasses}">
-				<td th:text="${cls.classId}"></td>
-				<td th:text="${cls.className}"></td>
-				<td th:text="${cls.classType}"></td>
-			</tr>
-		</tbody>
-	</table>
+        <table class="table table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>Class ID</th>
+                    <th>Class Name</th>
+                    <th>Class Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cls : ${rxClasses}">
+                    <td th:text="${cls.classId}"></td>
+                    <td th:text="${cls.className}"></td>
+                    <td th:text="${cls.classType}"></td>
+                </tr>
+            </tbody>
+        </table>
 
-	<div>
-		Logged in as: <span sec:authentication="name"></span> |
-		<form th:action="@{/logout}" method="post" style="display: inline;">
-			<input type="hidden" th:name="${_csrf.parameterName}"
-				th:value="${_csrf.token}" />
-			<button type="submit">Logout</button>
-		</form>
-	</div>
+        <div class="mt-4">
+            Logged in as: <span sec:authentication="name"></span> |
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+            </form>
+        </div>
 
-	<a th:href="@{/reports/daywise}">Day-wise Report</a>
-	<a th:href="@{/prescriptions}">Back to List</a>
+        <div class="mt-3">
+            <a th:href="@{/reports/daywise}" class="btn btn-primary">Day-wise Report</a>
+            <a th:href="@{/prescriptions}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
 
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="/js/scripts.js"></script>
 </body>
 </html>
